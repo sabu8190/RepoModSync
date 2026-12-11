@@ -25,7 +25,7 @@ Choose **Language** in the launcher. Japanese and Korean Windows installations d
 - Sync uses Steam lobby invitations and public Thunderstore package names and pinned versions. It covers standard BepInEx packages. Host-edited settings, manually installed DLLs, and random matchmaking are outside its scope.
 - Background invite detection needs the default R.E.P.O. log location. A host without LobbySync does not share a mod profile.
 - Cached profiles and settings live under `%LOCALAPPDATA%\RepoModSync`. The first guest setup can add Doorstop loader files to the game's folder. A new loader is disabled for plain Steam launches.
-- The bootstrap, cache, invite detection, and restart handoff have been exercised in isolated tests. A full Steam rejoin between two accounts remains to be verified.
+- The bootstrap, cache, invite detection, and restart handoff passed isolated tests. The project maintainer also confirmed that a guest could accept a Steam invite and enter the host's lobby in a live two-account test.
 
 ## Help and development
 
