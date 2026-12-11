@@ -1,0 +1,16 @@
+/dist/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.nupkg
+/bin/
+/obj/
+/.vs/
+*.user
+*.log
+game.txt
+language.txt
+startup-choice.txt
+background-choice.txt
+last-profile.txt
