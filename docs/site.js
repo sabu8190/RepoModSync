@@ -1,6 +1,41 @@
 (() => {
     "use strict";
 
+    const tablist = document.querySelector(".role-tabs");
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    function selectRole(active) {
+        for (const tab of tabs) {
+            const selected = tab === active;
+            const panel = document.getElementById(tab.getAttribute("aria-controls"));
+            tab.setAttribute("aria-selected", String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            panel.hidden = !selected;
+        }
+    }
+
+    tabs.forEach((tab, index) => {
+        const panel = document.getElementById(tab.getAttribute("aria-controls"));
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        panel.tabIndex = 0;
+        tab.addEventListener("click", () => selectRole(tab));
+        tab.addEventListener("keydown", event => {
+            let next;
+            switch (event.key) {
+                case "ArrowRight": next = (index + 1) % tabs.length; break;
+                case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+                case "Home": next = 0; break;
+                case "End": next = tabs.length - 1; break;
+                default: return;
+            }
+            event.preventDefault();
+            selectRole(tabs[next]);
+            tabs[next].focus();
+        });
+    });
+    selectRole(tabs.find(tab => "#" + tab.getAttribute("aria-controls") === location.hash) || tabs[0]);
+    tablist.hidden = false;
+
     function getVideoSource(value, pageUrl) {
         if (typeof value !== "string" || !value.trim()) return null;
         let url;
@@ -31,6 +66,7 @@
 
     const stage = document.getElementById("video-stage");
     const play = document.getElementById("video-play");
+    const dialog = document.getElementById("video-dialog");
     const link = document.getElementById("video-link");
     const title = config.title || "RepoModSync プレイ動画";
 
@@ -38,8 +74,8 @@
     document.getElementById("video-caption").textContent = title;
     play.hidden = false;
     link.href = source.url;
-    link.hidden = false;
     play.addEventListener("click", () => {
+        dialog.showModal();
         let player;
         if (source.kind === "youtube") {
             player = document.createElement("iframe");
@@ -56,8 +92,9 @@
             player.playsInline = true;
             player.setAttribute("aria-label", title);
         }
-        player.tabIndex = 0;
         stage.replaceChildren(player);
-        player.focus({ preventScroll: true });
-    }, { once: true });
+    });
+    dialog.addEventListener("close", () => {
+        stage.replaceChildren();
+    });
 })();
