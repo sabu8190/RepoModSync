@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>RepoModSync</title>
+  <!-- A riveted shell above a pair of offset optical sensors. -->
+  <g stroke="#241710" stroke-width="3" stroke-linejoin="round">
+    <path d="m6 25 3-10 10-8 24-2 12 7 4 11-2 23-9 10-28 3L9 50Z" fill="#f47725"/>
+    <path d="m9 19 11-9 23-2 9 6-33 3Z" fill="#ffc27a" stroke="none"/>
+    <path d="m8 43 12 5 32-4 5-8-1 11-8 9-28 3L9 50Z" fill="#bd4a1d"/>
+    <path d="m6 23 10-5 32-3 10 4-1 16-8 7-31 4-12-6Z" fill="#342a26"/>
+    <circle cx="21" cy="32" r="11" fill="#fff2d3"/>
+    <circle cx="43" cy="28" r="10" fill="#fff2d3"/>
+  </g>
+  <g fill="#241710">
+    <circle cx="24" cy="32" r="4.2"/>
+    <circle cx="45.5" cy="28" r="4"/>
+    <path d="m24 49 17-2-2 4-13 2Z"/>
+  </g>
+</svg>
